@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#4355e8">
+<title>词辨记 · 英语二</title><meta name="description" content="英语二词汇辨析、刷题测验、错题收藏。">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="header-inner"><a class="brand" href="#study" aria-label="词辨记首页"><span class="brand-icon">辨</span><span>词辨记 <small>英二</small></span></a><div class="header-actions"><button class="button small" id="addButton">＋ 新增词组</button><span id="saveBadge" class="save-badge">已自动保存</span></div></div></header>
+<div class="layout">
+<main id="main" tabindex="-1"></main>
+</div>
+<nav class="mobile-nav" aria-label="主导航"><div class="nav-inner"><button data-view="study" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm0 0v14M3 17h16"/></svg><span>辨析卡片</span></button><button data-view="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4H4v16h16V10M9 11l4 4L22 4"/></svg><span>刷题测验</span></button><button data-view="review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"/></svg><span>错题收藏 <b id="wrongBadge"></b></span></button><button data-view="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M12 20V4M19 20V8"/></svg><span>记录备份</span></button></div></nav>
+<dialog id="addDialog"><form id="addForm"><div class="dialog-head"><h2>添加自己的易混词</h2><button type="button" class="icon-button" id="closeDialog" aria-label="关闭">×</button></div><p class="muted">把练习里遇到的词放在一起，下一轮就能测试。</p><label>词组标题<input id="customTitle" placeholder="例如：接受与例外" maxlength="100" required></label><label>分类<select id="customCat"><option>形近词</option><option>近义词</option><option>词族辨析</option><option>短语辨析</option></select></label><label>单词，每行一个<textarea id="customWords" rows="5" placeholder="accept | v. | 接受\nexcept | prep. | 除……之外" required></textarea></label><small class="muted">格式：英文 | 词性 | 中文释义（至少两个词）</small><label>辨析提示<textarea id="customTip" rows="2" placeholder="写下你最容易混淆的地方" maxlength="600"></textarea></label><p id="formError" role="alert" class="error-text"></p><button class="button primary wide" type="submit">保存词组</button></form></dialog>
+<div id="toast" role="status" class="toast"></div>
+<script src="data.js?v=4"></script><script src="curated.js?v=4"></script><script src="app.js?v=4"></script><script src="views.js?v=4"></script>
+</body></html>
