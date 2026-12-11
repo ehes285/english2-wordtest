@@ -17,7 +17,7 @@ function statsHTML(){const known=groups().filter(g=>state.mastery[g.id]==='known
 function switchView(v){view=v;quiz=null;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));render();window.scrollTo({top:0,behavior:'instant'})}
 function tagClass(cat){return cat==='近义词'?'syn':cat==='词族辨析'?'family':cat==='短语辨析'?'phrase':''}
 function getFiltered(){const q=search.trim().toLowerCase();const filtered=groups().filter(g=>(category==='真题优先'?g.core!==false:category==='全部词组'||g.cat===category)&&(statusFilter==='全部'||statusFilter==='未掌握'&&(state.mastery[g.id]||'new')==='new'||statusFilter==='有点模糊'&&state.mastery[g.id]==='fuzzy'||statusFilter==='已掌握'&&state.mastery[g.id]==='known'||statusFilter==='已收藏'&&state.favorites.includes(g.id))&&(!q||[g.title,g.tip,...g.words.flatMap(w=>[w.en,w.zh])].join(' ').toLowerCase().includes(q)));
-  return ['近义词','主题词组'].includes(category)?filtered.sort((a,b)=>(a.priority??99)-(b.priority??99)):filtered;
+  return ['近义词','主题词组','短语辨析'].includes(category)?filtered.sort((a,b)=>(a.priority??99)-(b.priority??99)):filtered;
 }
 function startQuiz(gid=null){let pool=allWords().filter(w=>gid?w.gid===gid:quizCat==='真题优先'?w.group.core!==false:quizCat==='全部词组'||w.group.cat===quizCat);if(!gid&&mode==='wrong')pool=pool.filter(w=>state.wrong[w.key]);if(!gid&&mode==='unknown')pool=pool.filter(w=>state.mastery[w.gid]!=='known');if(!pool.length){toast('这个范围暂时没有待测词，请换个范围');return}const reverse=!gid&&mode==='zh',field=reverse?'en':'zh';let questions=shuffle(pool).slice(0,gid?pool.length:count).map(w=>{const excluded=new Set(w.group.words.map(x=>x.en.toLowerCase()));
   const candidates=shuffle(allWords().filter(x=>!excluded.has(x.en.toLowerCase())&&x.zh!==w.zh));

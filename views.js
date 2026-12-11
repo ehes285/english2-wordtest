@@ -4,7 +4,7 @@ const soundButton=w=>`<button class="sound" data-speak="${esc(w.key)}" aria-labe
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true}catch{storageOK=false}document.getElementById('saveBadge').textContent=storageOK?'已自动保存':'保存失败，请备份';const n=Object.keys(state.wrong).length;document.getElementById('wrongBadge').textContent=n||''}
 function studyTip(g){
   const s=g.source;
-  return [s?.year&&s.year+' 年',s?.text&&'Text '+s.text,s?.question&&'第 '+s.question+' 题',g.tip].filter(Boolean).map(esc).join(' · ');
+  return [s?.year&&s.year+' 年',s?.section,s?.text&&'Text '+s.text,s?.question&&'第 '+s.question+' 题',g.tip].filter(Boolean).map(esc).join(' · ');
 }
 function revealPart(el){
   el.classList.remove('masked');
